@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="ECHO — An intelligent platform connecting tools, workflows and everyday productivity.">
+
+  <title>ECHO — Intelligent Workspace</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">E</div>
+
+      <div>
+        <h1>ECHO<span>.</span></h1>
+        <small>INTELLIGENT WORKSPACE</small>
+      </div>
+    </div>
+
+    <div class="workspace-label">WORKSPACE</div>
+
+    <nav class="navigation">
+
+      <button class="nav-link active" data-page="dashboard">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+      </button>
+
+      <button class="nav-link" data-page="workspace">
+        <i data-lucide="layers"></i>
+        <span>Workspace</span>
+      </button>
+
+      <button class="nav-link" data-page="automations">
+        <i data-lucide="workflow"></i>
+        <span>Automations</span>
+      </button>
+
+      <button class="nav-link" data-page="integrations">
+        <i data-lucide="blocks"></i>
+        <span>Integrations</span>
+      </button>
+
+    </nav>
+
+    <div class="workspace-label second-label">PREFERENCES</div>
+
+    <nav class="navigation">
+
+      <button class="nav-link" data-page="settings">
+        <i data-lucide="settings"></i>
+        <span>Settings</span>
+      </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="system-status">
+        <span class="status-dot"></span>
+        Workspace operational
+      </div>
+
+      <div class="profile">
+
+        <div class="avatar">E</div>
+
+        <div class="profile-info">
+          <strong>My Workspace</strong>
+          <small>Personal account</small>
+        </div>
+
+        <i data-lucide="chevron-down"></i>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+      <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open menu">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <div class="breadcrumb">
+        <span>ECHO</span>
+        <i data-lucide="chevron-right"></i>
+        <strong id="pageName">Dashboard</strong>
+      </div>
+
+      <div class="top-actions">
+
+        <div class="connection-indicator">
+          <span class="status-dot"></span>
+          System online
+        </div>
+
+        <button class="icon-button" id="themeQuickToggle" aria-label="Toggle theme">
+          <i data-lucide="moon"></i>
+        </button>
+
+      </div>
+
+    </header>
+
+    <div class="page-container">
+
+      <!-- =========================
+           DASHBOARD
+      ========================== -->
+
+      <section class="page active" id="dashboard">
+
+        <div class="welcome-section">
+
+          <div>
+            <div class="eyebrow">YOUR INTELLIGENT WORKSPACE</div>
+
+            <h2>Welcome back<span>.</span></h2>
+
+            <p>Your tools, ideas and workflows in one place.</p>
+          </div>
+
+          <div class="date-display" id="currentDate"></div>
+
+        </div>
+
+        <!-- HERO -->
+
+        <section class="hero-card">
+
+          <div class="hero-content">
+
+            <div class="hero-tag">
+              <span class="pulse"></span>
+              ECHO INTELLIGENCE
+            </div>
+
+            <h2>
+              One platform.<br>
+              <span>Infinite possibilities.</span>
+            </h2>
+
+            <p>
+              Connect your digital workspace, organize your activities
+              and build smarter workflows with ECHO.
+            </p>
+
+            <button class="primary-button" data-goto="workspace">
+              Explore workspace
+              <i data-lucide="arrow-up-right"></i>
+            </button>
+
+          </div>
+
+          <div class="hero-visual">
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+
+            <div class="core">E</div>
+
+            <div class="orbit-node node-one">
+              <i data-lucide="brain-circuit"></i>
+            </div>
+
+            <div class="orbit-node node-two">
+              <i data-lucide="workflow"></i>
+            </div>
+
+            <div class="orbit-node node-three">
+              <i data-lucide="network"></i>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <div class="section-heading">
+          <div>
+            <h3>Workspace overview</h3>
+            <p>Your current activity at a glance.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+
+            <div class="stat-top">
+              <span>Total tasks</span>
+              <i data-lucide="check-square"></i>
+            </div>
+
+            <h2 id="taskCount">0</h2>
+            <small>Tasks in your workspace</small>
+
+          </article>
+
+          <article class="stat-card">
+
+            <div class="stat-top">
+              <span>Saved workflows</span>
+              <i data-lucide="workflow"></i>
+            </div>
+
+            <h2 id="automationCount">0</h2>
+            <small>Automation designs</small>
+
+          </article>
+
+          <article class="stat-card">
+
+            <div class="stat-top">
+              <span>Integration previews</span>
+              <i data-lucide="blocks"></i>
+            </div>
+
+            <h2 id="integrationCount">0</h2>
+            <small>Saved preview selections</small>
+
+          </article>
+
+        </div>
+
+        <!-- DASHBOARD PANELS -->
+
+        <div class="dashboard-grid">
+
+          <section class="panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <h3>Recent activity</h3>
+                <p>Your latest workspace actions.</p>
+              </div>
+
+              <i data-lucide="activity"></i>
+
+            </div>
+
+            <div class="activity-list" id="activityList">
+
+              <div class="empty-state">
+                Your activity will appear here as you use ECHO.
+              </div>
+
+            </div>
+
+          </section>
+
+          <section class="panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <h3>Quick actions</h3>
+                <p>Get things done faster.</p>
+              </div>
+
+              <i data-lucide="zap"></i>
+
+            </div>
+
+            <button class="quick-action" id="newTaskButton">
+
+              <span class="quick-icon">
+                <i data-lucide="plus"></i>
+              </span>
+
+              <span>
+                <strong>Create a task</strong>
+                <small>Add something to your workspace.</small>
+              </span>
+
+              <i data-lucide="arrow-up-right"></i>
+
+            </button>
+
+            <button class="quick-action" data-goto="automations">
+
+              <span class="quick-icon">
+                <i data-lucide="workflow"></i>
+              </span>
+
+              <span>
+                <strong>Build automation</strong>
+                <small>Design a new workflow.</small>
+              </span>
+
+              <i data-lucide="arrow-up-right"></i>
+
+            </button>
+
+            <button class="quick-action" data-goto="integrations">
+
+              <span class="quick-icon">
+                <i data-lucide="blocks"></i>
+              </span>
+
+              <span>
+                <strong>Explore integrations</strong>
+                <small>Discover available tools.</small>
+              </span>
+
+              <i data-lucide="arrow-up-right"></i>
+
+            </button>
+
+          </section>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           WORKSPACE
+      ========================== -->
+
+      <section class="page" id="workspace">
+
+        <div class="page-heading">
+
+          <div class="eyebrow">PERSONAL PRODUCTIVITY</div>
+
+          <h2>Your workspace.</h2>
+
+          <p>Manage tasks, ideas and important notes.</p>
+
+        </div>
+
+        <div class="workspace-layout">
+
+          <!-- TASKS -->
+
+          <section class="panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <h3>Task manager</h3>
+                <p id="taskTotal">0 TASKS</p>
+              </div>
+
+              <i data-lucide="list-checks"></i>
+
+            </div>
+
+            <form class="task-form" id="taskForm">
+
+              <input
+                type="text"
+                id="taskInput"
+                placeholder="What needs to be done?"
+                maxlength="200"
+                required
+              >
+
+              <button class="primary-button" type="submit">
+                <i data-lucide="plus"></i>
+                Add
+              </button>
+
+            </form>
+
+            <div class="filter-row">
+
+              <button class="filter-button active" data-filter="all">
+                All
+              </button>
+
+              <button class="filter-button" data-filter="pending">
+                Pending
+              </button>
+
+              <button class="filter-button" data-filter="completed">
+                Completed
+              </button>
+
+            </div>
+
+            <div class="task-list" id="taskList">
+
+              <div class="empty-state">
+                Your tasks will appear here.
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- NOTES -->
+
+          <section class="panel notes-panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <h3>Quick notes</h3>
+                <p>Your ideas, stored locally.</p>
+              </div>
+
+              <i data-lucide="notebook-pen"></i>
+
+            </div>
+
+            <textarea
+              id="notesInput"
+              placeholder="Write your thoughts, ideas or reminders here..."
+              maxlength="10000"
+            ></textarea>
+
+            <div class="notes-footer">
+
+              <span id="saveStatus">Saved locally</span>
+
+              <button class="secondary-button" id="clearNotes">
+                <i data-lucide="trash-2"></i>
+                Clear
+              </button>
+
+            </div>
+
+          </section>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           AUTOMATIONS
+      ========================== -->
+
+      <section class="page" id="automations">
+
+        <div class="page-heading">
+
+          <div class="eyebrow">WORKFLOW MANAGEMENT</div>
+
+          <h2>Automate your world.</h2>
+
+          <p>Design workflows that connect your everyday activities.</p>
+
+        </div>
+
+        <section class="automation-banner">
+
+          <div>
+
+            <div class="eyebrow">WORKFLOW DESIGNER</div>
+
+            <h3>Turn repetitive processes into structured workflows.</h3>
+
+            <p>
+              Define a trigger and an action to create your first
+              automation blueprint.
+            </p>
+
+          </div>
+
+          <button class="primary-button" id="createAutomation">
+            <i data-lucide="plus"></i>
+            Create workflow
+          </button>
+
+        </section>
+
+        <div class="section-heading">
+
+          <div>
+            <h3>Your workflows</h3>
+            <p>Saved automation designs.</p>
+          </div>
+
+        </div>
+
+        <div class="automation-grid" id="automationList">
+
+          <div class="empty-state">
+            No workflows created yet.
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           INTEGRATIONS
+      ========================== -->
+
+      <section class="page" id="integrations">
+
+        <div class="page-heading">
+
+          <div class="eyebrow">CONNECTED ECOSYSTEM</div>
+
+          <h2>Bring your tools together.</h2>
+
+          <p>Explore the services ECHO is designed to work with.</p>
+
+        </div>
+
+        <div class="integration-notice">
+
+          <i data-lucide="info"></i>
+
+          <span>
+            These are integration previews. Actual account authentication
+            and data access will be implemented through the secure backend.
+          </span>
+
+        </div>
+
+        <div class="integration-grid" id="integrationList"></div>
+
+      </section>
+
+
+      <!-- =========================
+           SETTINGS
+      ========================== -->
+
+      <section class="page" id="settings">
+
+        <div class="page-heading">
+
+          <div class="eyebrow">PERSONALIZATION</div>
+
+          <h2>Workspace settings.</h2>
+
+          <p>Configure your ECHO experience.</p>
+
+        </div>
+
+        <section class="panel settings-panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <h3>General preferences</h3>
+              <p>Manage your workspace identity.</p>
+            </div>
+
+            <i data-lucide="sliders-horizontal"></i>
+
+          </div>
+
+          <div class="setting-row">
+
+            <div>
+              <strong>Workspace name</strong>
+              <p>Choose a name for your workspace.</p>
+            </div>
+
+            <input
+              type="text"
+              id="workspaceName"
+              maxlength="40"
+              placeholder="My Workspace"
+            >
+
+          </div>
+
+          <div class="setting-row">
+
+            <div>
+              <strong>Appearance</strong>
+              <p>Choose your preferred interface theme.</p>
+            </div>
+
+            <select id="themeSelect">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+
+          </div>
+
+          <div class="setting-row">
+
+            <div>
+              <strong>Export workspace</strong>
+              <p>Download a backup of your locally stored data.</p>
+            </div>
+
+            <button class="secondary-button" id="exportData">
+              <i data-lucide="download"></i>
+              Export JSON
+            </button>
+
+          </div>
+
+          <div class="setting-row">
+
+            <div>
+              <strong>Reset workspace</strong>
+              <p>Delete locally stored ECHO workspace information.</p>
+            </div>
+
+            <button class="danger-button" id="resetData">
+              <i data-lucide="refresh-ccw"></i>
+              Reset data
+            </button>
+
+          </div>
+
+        </section>
+
+      </section>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+      <span>© 2026 ECHO. All rights reserved.</span>
+
+      <span>Designed for connected productivity.</span>
+
+    </footer>
+
+  </main>
+
+</div>
+
+
+<!-- =========================
+     AUTOMATION MODAL
+========================== -->
+
+<div class="modal-overlay" id="modalOverlay">
+
+  <section class="modal">
+
+    <div class="modal-heading">
+
+      <div>
+        <div class="eyebrow">NEW WORKFLOW</div>
+        <h3>Create automation</h3>
+      </div>
+
+      <button class="icon-button" id="closeModal" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+
+    </div>
+
+    <form id="automationForm">
+
+      <label for="automationName">Workflow name</label>
+
+      <input
+        type="text"
+        id="automationName"
+        placeholder="Example: Morning routine"
+        maxlength="80"
+        required
+      >
+
+      <label for="automationTrigger">When should it start?</label>
+
+      <select id="automationTrigger" required>
+
+        <option value="">Select a trigger</option>
+        <option value="Manual activation">Manual activation</option>
+        <option value="Scheduled event">Scheduled event</option>
+        <option value="New task created">New task created</option>
+        <option value="Incoming notification">Incoming notification</option>
+        <option value="External event">External event</option>
+
+      </select>
+
+      <label for="automationAction">What should happen?</label>
+
+      <select id="automationAction" required>
+
+        <option value="">Select an action</option>
+        <option value="Create a task">Create a task</option>
+        <option value="Send a notification">Send a notification</option>
+        <option value="Organize information">Organize information</option>
+        <option value="Generate a summary">Generate a summary</option>
+        <option value="Run an AI process">Run an AI process</option>
+
+      </select>
+
+      <div class="modal-footer">
+
+        <button type="button" class="secondary-button" id="cancelModal">
+          Cancel
+        </button>
+
+        <button type="submit" class="primary-button">
+          Save workflow
+          <i data-lucide="arrow-right"></i>
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+</div>
+
+
+<!-- =========================
+     ECHO VOICE ASSISTANT
+========================== -->
+
+<button
+  class="voice-launcher"
+  id="voiceToggle"
+  aria-label="Open ECHO voice assistant"
+  title="Talk to ECHO"
+>
+  <i data-lucide="audio-lines"></i>
+</button>
+
+
+<section
+  class="voice-panel"
+  id="voicePanel"
+  aria-label="ECHO voice assistant"
+  aria-hidden="true"
+>
+
+  <div class="voice-header">
+
+    <div class="voice-brand">
+
+      <div class="voice-avatar">
+        <i data-lucide="audio-waveform"></i>
+      </div>
+
+      <div>
+        <strong>ECHO Assistant</strong>
+        <small id="voiceStatus">Ready to assist</small>
+      </div>
+
+    </div>
+
+    <button class="icon-button" id="closeVoice" aria-label="Close assistant">
+      <i data-lucide="x"></i>
+    </button>
+
+  </div>
+
+
+  <div class="voice-intro">
+
+    <div class="voice-glow">
+      <i data-lucide="waves"></i>
+    </div>
+
+    <h3>Hey, I'm ECHO.</h3>
+
+    <p>Your workspace assistant is ready.</p>
+
+  </div>
+
+
+  <div
+    class="voice-messages"
+    id="voiceMessages"
+    role="log"
+    aria-live="polite"
+  >
+
+    <div class="voice-message assistant-message">
+      Hello! You can type or speak commands. Try asking me to open
+      your dashboard or create a task.
+    </div>
+
+  </div>
+
+
+  <div class="voice-language">
+
+    <label for="voiceLanguage">Speech language</label>
+
+    <select id="voiceLanguage">
+
+      <option value="en-IN">English (India)</option>
+      <option value="en-US">English (US)</option>
+
+    </select>
+
+  </div>
+
+
+  <div class="voice-input-area">
+
+    <input
+      type="text"
+      id="voiceCommandInput"
+      placeholder="Tell ECHO what to do..."
+      maxlength="500"
+      autocomplete="off"
+    >
+
+    <button id="voiceSend" aria-label="Send command">
+      <i data-lucide="send"></i>
+    </button>
+
+  </div>
+
+
+  <div class="voice-controls">
+
+    <button id="voiceMic" class="voice-mic">
+
+      <i data-lucide="mic"></i>
+      <span>Speak</span>
+
+    </button>
+
+    <button id="voiceStop">
+      <i data-lucide="volume-x"></i>
+      Stop voice
+    </button>
+
+  </div>
+
+
+  <div class="voice-disclaimer">
+    Microphone access requires permission. Speech recognition
+    depends on browser support.
+  </div>
+
+</section>
+
+
+<!-- TOAST NOTIFICATIONS -->
+
+<div
+  class="toast-container"
+  id="toastContainer"
+  aria-live="polite"
+></div>
+
+
+<!-- JAVASCRIPT APPLICATION -->
+
+<script type="module" src="js/app.js"></script>
+
+<script>
+  window.addEventListener("load", () => {
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  });
+</script>
+
+</body>
+</html>
