@@ -1,5 +1,5 @@
 {
   "appId": "com.echo.app",
   "appName": "ECHO",
-  "webDir": "."
+  "webDir": "www"
 }
